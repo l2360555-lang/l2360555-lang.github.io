@@ -8,7 +8,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b2118;height:100%}
 .phone{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#f6efe3;padding:10px 10px calc(8px + env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8a7a63;margin:2px 2px 8px;flex:none;gap:6px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8a7a63;margin:2px 2px 6px;flex:none;gap:6px}
 .top b{color:#2b2118;font-size:12.5px}
 .top .due{color:#17685c;font-weight:700;cursor:pointer;background:#eef5f1;border:1px solid #cfe3da;border-radius:999px;padding:3px 9px;font-size:11.5px}
 .master{display:flex;align-items:center;gap:5px;cursor:pointer;background:none;border:0;font:inherit;color:#8a7a63;padding:4px}
@@ -18,52 +18,53 @@ html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingF
 .imgwrap{position:relative;line-height:0;flex:none}
 .imgwrap img{width:100%;height:112px;object-fit:cover;display:block;background:#f3ead3}
 .badge{position:absolute;top:7px;left:7px;background:rgba(255,253,248,.93);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600;color:#5b4a2f}
-.strip{display:flex;justify-content:space-between;align-items:center;background:#eef5f1;padding:6px 12px;font-size:11.5px;color:#17685c;cursor:pointer;border:0;width:100%;flex:none}
+.strip{display:flex;justify-content:space-between;align-items:center;background:#eef5f1;padding:5px 12px;font-size:11.5px;color:#17685c;cursor:pointer;border:0;width:100%;flex:none}
 .body{padding:9px 14px 8px;display:flex;flex-direction:column;flex:1;min-height:0}
-.word{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.1;flex-wrap:wrap}
+.word{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.1;flex-wrap:wrap}
 .word.long{font-size:26px}
-.spk{width:40px;height:40px;border-radius:50%;border:1px solid #e0d2b2;background:#fbf6ea;font-size:14px;cursor:pointer;flex:none;color:#5b4a2f}
-.star{width:40px;height:40px;border-radius:50%;border:1px solid #e0d2b2;background:#fbf6ea;font-size:17px;cursor:pointer;flex:none;color:#c9b98f}
+.spk{width:32px;height:32px;border-radius:50%;border:1px solid #e0d2b2;background:#fbf6ea;font-size:12px;cursor:pointer;flex:none;color:#5b4a2f}
+.star{width:32px;height:32px;border-radius:50%;border:1px solid #e0d2b2;background:#fbf6ea;font-size:14px;cursor:pointer;flex:none;color:#c9b98f}
 .star.on{color:#e8a13a;border-color:#e8a13a;background:#fdf3d7}
 .ph{color:#8a7a63;font-size:13px;margin-top:2px}
 .pill{display:inline-block;background:#f3ead3;border-radius:999px;padding:1px 8px;font-size:11px;color:#5b4a2f;margin-left:5px}
 .sent{font-family:Georgia,serif;font-size:15.5px;line-height:1.45;margin-top:8px}
 .hl{background:#f7d774;padding:0 3px;border-radius:3px}
-.tr{color:#8a7a63;font-size:12px;margin-top:3px}
+.tr{color:#8a7a63;font-size:11.5px;margin-top:1px;line-height:1.35}
 .reveal{width:100%;margin-top:11px;border:1.5px dashed #d8c493;background:#fbf6ea;border-radius:11px;padding:12px;font-size:13.5px;color:#5b4a2f;cursor:pointer;min-height:46px}
-.mean{margin-top:7px;background:#f3ead3;border-radius:9px;padding:6px 11px;font-size:14.5px}
+.mean{margin-top:6px;background:#f3ead3;border-radius:9px;padding:5px 10px;font-size:14px}
 .mean .pos{font-size:11px;color:#8a7a63;margin-right:6px}
-.confbar{margin-top:7px;width:100%;text-align:left;background:#fdf3d7;border:1px solid #ecd9a0;border-radius:9px;padding:7px 10px;font-size:12.5px;color:#7a5c14;cursor:pointer}
-.duo div{border-radius:8px;padding:5px 9px;margin-top:4px;font-size:12.5px;line-height:1.45}
+.confbar{margin-top:6px;width:100%;text-align:left;background:#fdf3d7;border:1px solid #ecd9a0;border-radius:9px;padding:5px 9px;font-size:12px;color:#7a5c14;cursor:pointer}
+.duo div{border-radius:8px;padding:4px 8px;margin-top:4px;font-size:12px;line-height:1.4}
 .duo .da{background:#eef5f1}.duo .db{background:#fdeee2}
-.tip{border:1px dashed #d8c493;color:#5b4a2f;border-radius:8px;padding:5px 9px;margin-top:4px;font-size:12.5px}
-.seg{display:flex;background:#f3ead3;border-radius:11px;padding:3px;margin-top:8px;flex:none}
-.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 2px;font-size:13px;cursor:pointer;color:#5b4a2f;min-height:36px}
+.tip{border:1px dashed #d8c493;color:#5b4a2f;border-radius:8px;padding:4px 8px;margin-top:4px;font-size:12px}
+.seg{display:flex;background:#f3ead3;border-radius:11px;padding:3px;margin-top:6px;flex:none}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:5px 2px;font-size:13px;cursor:pointer;color:#5b4a2f;min-height:32px}
 .seg button.on{background:#fffdf8;color:#17685c;font-weight:700;box-shadow:0 1px 4px rgba(90,64,20,.12)}
-.pane{flex:1;min-height:0;overflow-y:auto;padding:8px 2px 2px;font-size:13px;line-height:1.5}
-.blk{display:inline-block;border-radius:7px;padding:6px 9px;border:1px solid #e0d2b2;background:#e8f2ee;margin:0 4px 3px 0;cursor:pointer;min-height:34px;font-size:13px}
+.pane{flex:1;min-height:0;overflow-y:auto;padding:6px 2px 2px;font-size:12.5px;line-height:1.42}
+.blk{display:inline-block;border-radius:7px;padding:4px 8px;border:1px solid #e0d2b2;background:#e8f2ee;margin:0 4px 2px 0;cursor:pointer;min-height:28px;font-size:12.5px}
 .blk2{background:#fdeee2}
-.ety{background:#eef5f1;border-radius:9px;padding:7px 10px;margin-top:6px}
-.caps{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.caps button,.caps span{border:1px solid #e0d2b2;background:#fbf6ea;border-radius:999px;padding:6px 9px;font-size:11.5px;cursor:pointer;color:#2b2118;min-height:34px}
+.ety{background:#eef5f1;border-radius:9px;padding:6px 9px;margin-top:5px}
+.caps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.caps button,.caps span{border:1px solid #e0d2b2;background:#fbf6ea;border-radius:999px;padding:4px 8px;font-size:11px;cursor:pointer;color:#2b2118;min-height:30px}
 .caps button.on{background:#17685c;border-color:#17685c;color:#fff}
-.hook{background:#fdf3d7;border-radius:9px;padding:7px 10px}
-.chain{background:#eef5f1;border-radius:9px;padding:6px 10px;margin-top:5px}
-.sub{font-size:11px;color:#8a7a63;margin-top:7px;letter-spacing:.5px}
-.ex{font-family:Georgia,serif;font-size:14.5px;margin-top:4px;line-height:1.45}
-.exbtn{border:1px solid #e0d2b2;background:#fbf6ea;border-radius:50%;width:32px;height:32px;cursor:pointer;color:#5b4a2f;vertical-align:middle;margin-left:6px}
-.inputrow{display:flex;gap:6px;margin-top:7px}
-.inputrow input{flex:1;border:1px solid #e0d2b2;border-radius:10px;padding:11px;font-size:13px;min-width:0;background:#fffdf8}
-.inputrow button{border:0;background:#17685c;color:#fff;border-radius:10px;padding:0 14px;font-size:13px;cursor:pointer;min-height:44px}
+.hook{background:#fdf3d7;border-radius:9px;padding:6px 9px}
+.chain{background:#eef5f1;border-radius:9px;padding:6px 9px;margin-top:5px}
+.sub{font-size:10.5px;color:#8a7a63;margin-top:5px;letter-spacing:.5px}
+.ex{font-family:Georgia,serif;font-size:13.5px;margin-top:3px;line-height:1.35}
+.exlab{display:inline-block;font-family:-apple-system,"PingFang SC",sans-serif;font-size:10px;color:#8a7a63;border:1px solid #e0d2b2;border-radius:999px;padding:0 6px;margin-right:5px;vertical-align:2px}
+.exbtn{border:1px solid #e0d2b2;background:#fbf6ea;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#5b4a2f;vertical-align:middle;margin-left:5px;font-size:11px}
+.inputrow{display:flex;gap:6px;margin-top:6px}
+.inputrow input{flex:1;border:1px solid #e0d2b2;border-radius:10px;padding:8px 10px;font-size:13px;min-width:0;background:#fffdf8}
+.inputrow button{border:0;background:#17685c;color:#fff;border-radius:10px;padding:0 14px;font-size:13px;cursor:pointer;min-height:38px}
 .feedback{margin-top:6px;background:#eef5f1;border-radius:9px;padding:7px 10px;font-size:12.5px}
-.golink{margin-top:9px;width:100%;text-align:left;background:none;border:0;color:#17685c;font-size:12.5px;cursor:pointer;padding:6px 0}
-.opts{display:flex;gap:8px;margin-top:8px;font-size:12px;color:#5b4a2f;flex:none;align-items:center;flex-wrap:wrap}
-.opts button{border:1px solid #e0d2b2;background:#fffdf8;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;color:#5b4a2f;min-height:32px}
+.golink{margin-top:5px;width:100%;text-align:left;background:none;border:0;color:#17685c;font-size:12px;cursor:pointer;padding:3px 0}
+.opts{display:flex;gap:8px;margin-top:6px;font-size:12px;color:#5b4a2f;flex:none;align-items:center;flex-wrap:wrap}
+.opts button{border:1px solid #e0d2b2;background:#fffdf8;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#5b4a2f;min-height:30px}
 .opts button:disabled{opacity:.4;cursor:default}
 .opts label{display:flex;align-items:center;gap:4px;cursor:pointer}
-.grade{display:flex;gap:6px;margin-top:8px;flex:none}
-.grade button{flex:1;border-radius:11px;border:1px solid #e0d2b2;background:#fffdf8;padding:7px 2px;font-size:13px;cursor:pointer;color:#2b2118;min-height:52px}
-.grade small{display:block;color:#8a7a63;font-size:10px;margin-top:2px}
+.grade{display:flex;gap:6px;margin-top:6px;flex:none}
+.grade button{flex:1;border-radius:11px;border:1px solid #e0d2b2;background:#fffdf8;padding:6px 1px;font-size:13px;cursor:pointer;color:#2b2118;min-height:48px}
+.grade small{display:block;color:#8a7a63;font-size:9.5px;margin-top:2px;white-space:nowrap}
 .grade button:disabled{opacity:.45;cursor:default}
 .grade .again{border-color:#e5b4a8;background:#fdf0ec}.grade .hard{border-color:#ecd9a0;background:#fdf6e0}
 .grade .good{border-color:#b9d2c7;background:#eef5f1}.grade .easy{border-color:#b9cfe3;background:#eef3fa}
@@ -122,11 +123,26 @@ html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingF
 .ver{color:#b3a284;font-size:11px;text-align:center;margin-top:12px}
 @media (max-height:700px){
  .imgwrap img{height:82px}
- .word{font-size:27px}.word.long{font-size:23px}
+ .word{font-size:25px}.word.long{font-size:22px}
  .sent{font-size:14px;margin-top:5px}
  .reveal{padding:9px;margin-top:8px;min-height:40px}
- .grade button{min-height:46px}
- .body{padding-top:6px}
+ .grade button{min-height:44px}
+ .body{padding:5px 12px 4px}
+ .strip{padding:4px 10px}
+ .seg button{min-height:30px}
+ .pane{font-size:12px;line-height:1.34;padding-top:4px}
+ .ex{font-size:13px}
+ .sub{margin-top:4px}
+ .hook,.chain,.ety{padding:5px 8px}
+ .duo div{padding:3px 7px;line-height:1.35}
+ .tip{padding:3px 7px}
+ .caps button,.caps span{min-height:27px;padding:3px 7px}
+ .mean{margin-top:5px}
+ .seg{margin-top:5px}
+ .opts button{min-height:28px}
+ .inputrow button{min-height:34px}
+ .inputrow input{padding:7px 9px}
+ .tabs{margin-top:6px;padding-top:6px}
 }
 </style>
 </head>
@@ -138,7 +154,7 @@ html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingF
 <script>
 "use strict";
 /* ================= 配置 ================= */
-var APP_VERSION="v2026-12-17";
+var APP_VERSION="v2026-12-17.1";
 var SYNC_API_BASE="https://english-sync.example.workers.dev"; /* 同步后端基址：后端交付后替换此常量（设置里也可改） */
 var STUDY_DAY_CUTOVER=4; /* 学习日切点（Asia/Shanghai 本地小时，4=04:00；与后端 STUDY_DAY_CUTOVER_HOUR=4 同值，00:00-03:59 归前一学习日） */
 var STORE_KEY="ai-english-progress-v3";
@@ -671,10 +687,10 @@ function curId(){
 }
 function intervalLabels(id){
   var w=wordState(id);
-  if(w&&w.lastGradeDay===todayStr()&&w.retry) return {again:"当日重刷 · 明天必复",hard:"明天必复",good:"明天必复",easy:"明天必复"};
+  if(w&&w.lastGradeDay===todayStr()&&w.retry) return {again:"明天必复",hard:"明天必复",good:"明天必复",easy:"明天必复"};
   var iv=w?w.interval:0;
-  function lab(chain){ var n=nextIn(chain,iv); return n===1?"明天复习":n+" 天后复习"; }
-  return {again:"约 10 分钟后重刷 · 明天必复",hard:lab(HARD_CHAIN),good:lab(GOOD_CHAIN),easy:lab(EASY_CHAIN)};
+  function lab(chain){ var n=nextIn(chain,iv); return n===1?"明天复习":n+"天后复习"; }
+  return {again:"10分钟后重刷",hard:lab(HARD_CHAIN),good:lab(GOOD_CHAIN),easy:lab(EASY_CHAIN)};
 }
 function masteryNeed(w){
   if(!w||!w.learned) return "新词：先学一遍，答对 1 次到 1 格";
@@ -777,10 +793,8 @@ function renderTop(){
   var id=curId(); var w=id?wordState(id):null;
   var gname=id?("Day "+WORDS[id].day+" · "+WORDS[id].root):("Day "+state.currentDay);
   top.innerHTML='<span>今日 <b>'+S.sessionDone+'</b> 张 · '+esc(gname)+'</span>'
-    +'<button class="due" id="dueBtn">到期复习 '+due+'</button>'
     +'<button class="master" id="masterBtn">'+barsHtml(w?w.level:0)+'<span>'+(w?LEVEL_NAMES[w.level]:"新词")+'</span></button>'
     +'<button class="syncbtn" id="syncBtn" title="'+esc(syncStatusText())+'">'+(state.sync.paired?(state.sync.queue.length?"◌":"●"):"○")+'</button>';
-  var db=document.getElementById("dueBtn"); if(db)db.addEventListener("click",function(){ S.tab="review"; render(); });
   var mb=document.getElementById("masterBtn"); if(mb)mb.addEventListener("click",function(){ S.modal="mastery"; render(); });
   var sb=document.getElementById("syncBtn"); if(sb)sb.addEventListener("click",function(){ S.modal="settings"; render(); });
 }
@@ -789,8 +803,9 @@ function blocksOf(w){
   return parts.map(function(p,i){
     var m=/^([^+→（(]+)(?:[（(]([^）)]*)[）)])?/.exec(p);
     var label=m?m[1].trim():p, note=m&&m[2]?m[2]:"";
-    var isRoot=label.toLowerCase().indexOf(w.root.split("/")[0].toLowerCase())>=0||label.toLowerCase().indexOf(rootKey(w.root))>=0;
-    return {label:label,note:note,ety:isRoot?(w.root+" = "+w.rootMean+"。"+(w.tip||"")):(label+"："+(note||"构词成分")+"。"+p),root:isRoot};
+    var ll=label.toLowerCase();
+    var isRoot=w.root.toLowerCase().split("/").some(function(v){ v=v.trim(); return ll===v||ll.indexOf(v)>=0||(ll.length>=3&&v.indexOf(ll)>=0); })||ll.indexOf(rootKey(w.root))>=0;
+    return {label:label,note:note,ety:isRoot?(w.root+" = "+w.rootMean):(label+"："+(note||"构词成分")+"。"+p),root:isRoot};
   });
 }
 function fallbackCollocations(w){
@@ -808,14 +823,18 @@ function paneRootHtml(w){
   var a=anchorFor(w.id);
   var blocks=blocksOf(w);
   var h='<div>'+blocks.map(function(b,i){ return '<button class="blk'+(b.root?"":" blk2")+'" data-blk="'+i+'">'+esc(b.label)+'</button>'; }).join("")+'</div>';
-  var ety=S.etyKey!=null&&blocks[S.etyKey]?blocks[S.etyKey].ety:(blocks.filter(function(b){return b.root;})[0]||blocks[0]||{}).ety;
-  if(ety) h+='<div class="ety">'+esc(ety)+'</div>';
-  h+='<div class="chain">'+esc(groupLinkFor(w))+'</div>';
-  h+='<div class="sub">例句 · 正式</div><div class="ex">'+hl(w.example,w.word)+'<button class="exbtn" id="speakSent" aria-label="朗读例句">▶</button></div><div class="tr">'+esc(w.exampleZh)+'</div>';
+  var rootBlk=blocks.filter(function(b){return b.root;})[0];
+  var ety=S.etyKey!=null&&blocks[S.etyKey]?blocks[S.etyKey].ety:(rootBlk?rootBlk.ety:(w.root+" = "+w.rootMean));
+  var chainTxt=groupLinkFor(w);
+  var etyBox="";
+  if(ety) etyBox+=esc(ety);
+  if(chainTxt) etyBox+=(etyBox?"<br>":"")+esc(chainTxt);
+  if(etyBox) h+='<div class="ety">'+etyBox+'</div>';
+  h+='<div class="ex" style="margin-top:7px"><span class="exlab">正式</span>'+hl(w.example,w.word)+'<button class="exbtn" id="speakSent" aria-label="朗读例句">▶</button></div><div class="tr">'+esc(w.exampleZh)+'</div>';
   if(a&&a.daily_sentence_en){
-    h+='<div class="sub">例句 · 日常</div><div class="ex">'+hl(a.daily_sentence_en,w.word)+'<button class="exbtn" id="speakDaily" aria-label="朗读日常例句">▶</button></div><div class="tr">'+esc(a.daily_sentence_zh||"")+'</div>';
+    h+='<div class="ex"><span class="exlab">日常</span>'+hl(a.daily_sentence_en,w.word)+'<button class="exbtn" id="speakDaily" aria-label="朗读日常例句">▶</button></div><div class="tr">'+esc(a.daily_sentence_zh||"")+'</div>';
   }
-  h+='<div class="sub">自己造个句</div><div class="inputrow"><input id="makeSent" placeholder="用 '+esc(w.word)+' 造个句子…" value="'+esc(S.makeText)+'"><button id="checkSent">帮我看看</button></div>';
+  h+='<div class="inputrow"><input id="makeSent" placeholder="用 '+esc(w.word)+' 造个句子…" value="'+esc(S.makeText)+'"><button id="checkSent">帮我看看</button></div>';
   if(S.feedback) h+='<div class="feedback">'+esc(S.feedback)+'</div>';
   var g=GROUP_BY_GID[w.gid];
   h+='<button class="golink" id="goRoots">同组 '+g.ids.length+' 词在「词根词缀」里看 →</button>';
@@ -825,12 +844,12 @@ function paneAnchorHtml(w){
   var a=anchorFor(w.id);
   var hook=a&&a.hook?a.hook:(w.breakdown+" → "+w.meaning);
   var link=a&&a.link?a.link:w.breakdown;
-  var h='<div class="sub">记忆钩子</div><div class="hook">'+esc(hook)+'</div>';
-  h+='<div class="sub">联想句</div><div class="chain">'+esc(link)+'</div>';
+  var h='<div class="hook"><span class="exlab">钩子</span>'+esc(hook)+'</div>';
+  h+='<div class="chain"><span class="exlab">联想</span>'+esc(link)+'</div>';
   var cf=confFor(w.id);
   if(cf){
     var p=pairInfo(cf.pair);
-    h+='<div class="sub">易混对照</div><div class="duo"><div class="da"><b>'+esc(w.word)+'</b> · '+esc(w.meaning)+'</div>'
+    h+='<div class="duo" style="margin-top:6px"><div class="da"><b>'+esc(w.word)+'</b> · '+esc(w.meaning)+'</div>'
       +'<div class="db"><b>'+esc(p.word)+'</b> · '+esc(p.meaning)+'</div></div>'
       +'<div class="tip">'+esc(cf.tip)+'</div>';
   }
@@ -884,7 +903,7 @@ function studyHtml(){
   h+='<div class="body">';
   h+='<div class="word'+(w.word.length>11?" long":"")+'">'+esc(w.word)
     +'<button class="spk" id="speakWord" aria-label="朗读单词">▶</button>'
-    +'<button class="spk" id="speakSlow" aria-label="慢速朗读" style="font-size:11px">慢</button>'
+    +'<button class="spk" id="speakSlow" aria-label="慢速朗读" style="font-size:10px">慢</button>'
     +'<button class="star'+(ws&&ws.starred?" on":"")+'" id="starBtn" aria-label="标难词">☆</button></div>';
   h+='<div class="ph">'+esc(w.phonetic)+'<span class="pill">'+esc(w.pos)+'</span>'+(w.count4500?'':'<span class="pill">拓展</span>')+'</div>';
   if(!revealed){
@@ -913,9 +932,7 @@ function studyHtml(){
   }else{
     h+='<button id="prevBtn" '+(S.history.length?"":"disabled")+'>上一个</button>'
       +'<button id="undoBtn" '+(S.lastUndo?"":"disabled")+'>撤销评分</button>'
-      +(S.hardQueue?'<span>难词本定向刷 · 第 '+(S.hardPos+1)+' 张</span>':'<button id="skipBtn">熟词跳过</button>')
-      +'<label><input type="checkbox" id="slowChk" '+(state.settings.slow?"checked":"")+'>慢速</label>'
-      +'<label><input type="checkbox" id="autoChk" '+(state.settings.autoRead?"checked":"")+'>揭晓自动读</label>';
+      +(S.hardQueue?'<span>难词本定向刷 · 第 '+(S.hardPos+1)+' 张</span>':'<button id="skipBtn">熟词跳过</button>');
   }
   h+='</div>';
   /* 四按钮 */
@@ -1151,8 +1168,6 @@ function bind(){
   if(bk)bk.addEventListener("click",back); if(bk2)bk2.addEventListener("click",back);
   var ub=document.getElementById("undoBtn"); if(ub)ub.addEventListener("click",undoGrade);
   var sk=document.getElementById("skipBtn"); if(sk)sk.addEventListener("click",skipKnown);
-  var slow=document.getElementById("slowChk"); if(slow)slow.addEventListener("change",function(){ state.settings.slow=slow.checked; save(); });
-  var auto=document.getElementById("autoChk"); if(auto)auto.addEventListener("change",function(){ state.settings.autoRead=auto.checked; save(); });
   var ng=document.getElementById("nextGroupBtn"); if(ng)ng.addEventListener("click",function(){ S.groupDone=null; render(); });
   var gd=document.getElementById("goDailyBtn"); if(gd)gd.addEventListener("click",function(){ S.groupDone=null; S.tab="daily"; render(); });
   var grb=document.getElementById("goRootsBtn"); if(grb)grb.addEventListener("click",function(){ S.tab="roots"; render(); });
@@ -1270,7 +1285,7 @@ window.__ENG__={get state(){return state;},S:S,applyEvent:applyEvent,levelBy:lev
   buildQueue:buildQueue,dueIds:dueIds,doGrade:doGrade,undoGrade:undoGrade,curId:curId,render:render,rebuildSession:rebuildSession,
   studyDayStr:studyDayStr,addDays:addDays,emitEvent:emitEvent,flushSync:flushSync,pairSync:pairSync,WORDS:WORDS,GROUP_LIST:GROUP_LIST,
   spriteFor:spriteFor,rootImg:rootImg,intervalLabels:intervalLabels,confFor:confFor,anchorFor:anchorFor,APP_VERSION:APP_VERSION,SYNC_API_BASE:SYNC_API_BASE,STUDY_DAY_CUTOVER:STUDY_DAY_CUTOVER,
-  assetBlob:assetBlob,hydrateImgs:hydrateImgs,speakWord:speakWord,speakSentence:speakSentence,speakConf:speakConf,revokeDevice:revokeDevice,fetchDevices:fetchDevices,unpairSelf:unpairSelf,mapServerState:mapServerState,pullSync:pullSync};
+  assetBlob:assetBlob,hydrateImgs:hydrateImgs,speakWord:speakWord,speakSentence:speakSentence,speakConf:speakConf,revokeDevice:revokeDevice,fetchDevices:fetchDevices,unpairSelf:unpairSelf,mapServerState:mapServerState,pullSync:pullSync,paneRootHtml:paneRootHtml,paneAnchorHtml:paneAnchorHtml,groupLinkFor:groupLinkFor,blocksOf:blocksOf};
 </script>
 </body>
 </html>
