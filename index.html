@@ -996,7 +996,10 @@ CONFUSABLE.forEach(function(c,i){
 });
 var CONF_BY_WORD={}; CONFUSABLE.forEach(function(c){CONF_BY_WORD[c.word]=c;});
 function rootKey(root){ return root.split(/[^a-z]/)[0]; }
-function rootImg(root){ return "assets/root-"+rootKey(root)+".webp"; }
+var BLOB_CACHE={};
+function assetBlob(path,mime){ if(!BLOB_CACHE[path]){ BLOB_CACHE[path]=fetch(path).then(function(r){ if(!r.ok) throw new Error("asset "+r.status); return r.text(); }).then(function(t){ var bin=atob(t.replace(/\s+/g,"")); var bytes=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return URL.createObjectURL(new Blob([bytes],{type:mime})); }); } return BLOB_CACHE[path]; }
+function rootImg(root){ return "assets/root-"+rootKey(root)+".webp.txt"; }
+function hydrateImgs(scope){ Array.prototype.forEach.call((scope||document).querySelectorAll("img[data-b64]"),function(im){ var p=im.getAttribute("data-b64"); if(!p||im.getAttribute("data-done")) return; im.setAttribute("data-done","1"); assetBlob(p,"image/webp").then(function(u){ im.src=u; }).catch(function(){ im.removeAttribute("data-done"); }); }); }
 function wordState(id){ return state.words[id]||null; }
 function keyWord(key){
   if(WORDS[key]) return WORDS[key].word;
@@ -1183,7 +1186,7 @@ function spriteFor(id){
   var m=/^(d\d+g\d+)w(\d+)$/.exec(id||"");
   if(!m) return null;
   var rows=AUDIO_SPRITES[m[1]], row=rows&&rows[+m[2]-1];
-  return row?{file:"assets/audio/"+m[1]+".mp3",row:row}:null;
+  return row?{file:"assets/audio/"+m[1]+".mp3.txt",row:row}:null;
 }
 function stopClipTimer(){ if(clipTimer){ clearInterval(clipTimer); clipTimer=null; } }
 function speakSprite(file,row,kind,text){
@@ -1219,22 +1222,25 @@ function speakSprite(file,row,kind,text){
     },40);
   }
   a.pause(); stopClipTimer(); a.onerror=fallback;
-  if(a.getAttribute("data-sprite")!==file){
-    a.setAttribute("data-sprite",file);
-    a.preload="auto"; a.src=file; a.load();
-  }
-  if(a.readyState>=1){ begin(); }
-  else{
-    var onMeta=function(){ a.removeEventListener("loadedmetadata",onMeta); begin(); };
-    a.addEventListener("loadedmetadata",onMeta);
-    loadTimer=setTimeout(fallback,6000);
-  }
+  loadTimer=setTimeout(fallback,8000);
+  assetBlob(file,"audio/mpeg").then(function(url){
+    if(token!==clipToken||fellBack) return;
+    if(a.getAttribute("data-sprite")!==file){
+      a.setAttribute("data-sprite",file);
+      a.preload="auto"; a.src=url; a.load();
+    }
+    if(a.readyState>=1){ begin(); }
+    else{
+      var onMeta=function(){ a.removeEventListener("loadedmetadata",onMeta); begin(); };
+      a.addEventListener("loadedmetadata",onMeta);
+    }
+  }).catch(function(){ fallback(); });
 }
 function speakWord(id){ var sp=spriteFor(id); if(WORDS[id]) speakSprite(sp&&sp.file,sp&&sp.row,"w",WORDS[id].word); }
 function speakSentence(id){ var sp=spriteFor(id); if(WORDS[id]) speakSprite(sp&&sp.file,sp&&sp.row,"s",WORDS[id].example); }
 function speakConf(index,kind){
   var c=CONFUSABLE[index], row=CONF_AUDIO[index];
-  speakSprite("assets/audio/confusable.mp3",row,kind==="anchor"?"s":"w",kind==="anchor"?c.familiar:c.word);
+  speakSprite("assets/audio/confusable.mp3.txt",row,kind==="anchor"?"s":"w",kind==="anchor"?c.familiar:c.word);
 }
 function preloadWord(id){
   var sp=spriteFor(id), a=document.getElementById("voiceAudio");
@@ -1243,8 +1249,13 @@ function preloadWord(id){
   if(a.getAttribute("data-sprite")===sp.file) return;
   clipToken++; stopClipTimer();
   a.pause(); a.onerror=null;
-  a.setAttribute("data-sprite",sp.file);
-  a.preload="auto"; a.src=sp.file; a.load();
+  var file=sp.file;
+  assetBlob(file,"audio/mpeg").then(function(url){
+    if(preloadedId!==id) return;
+    if(a.getAttribute("data-sprite")===file) return;
+    a.setAttribute("data-sprite",file);
+    a.preload="auto"; a.src=url; a.load();
+  }).catch(function(){});
 }
 function pickVoice(){
   if(!("speechSynthesis" in window)) return null;
@@ -1482,7 +1493,7 @@ function renderCard(){
     +'<span class="mode-chip">'+(isReview?"复习":"新词")+'</span>'
     +(w.count4500?"":'<span class="ext-chip">拓展 · 不计 4500</span>')
     +'<span class="card-pos">Day '+w.day+' · 第 '+(w.group+1)+' 组</span></div>'
-    +'<figure class="root-fig"><img src="'+img+'" alt="词根 '+esc(w.root)+'（'+esc(w.rootMean)+'）的记忆配图">'
+    +'<figure class="root-fig"><img data-b64="'+img+'" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="词根 '+esc(w.root)+'（'+esc(w.rootMean)+'）的记忆配图">'
     +'<figcaption>词根 <b>'+esc(w.root)+'</b> 记忆配图 · 同组单词共用，复习时还会出现——先看图想词根义，再翻拆解对答案。</figcaption></figure>'
     +'<div class="word-row"><div class="word">'+esc(w.word)+'</div>'
     +'<button class="speak speak-word" aria-label="朗读 '+esc(w.word)+'">'+speakerSvg+'</button></div>'
@@ -1504,9 +1515,10 @@ function renderCard(){
     +'<span class="queue-note">已刷 '+sessionDone+' / '+sessionTotal+'</span></div>';
   box.innerHTML=html;
   bindCardActions(box,id,"main");
+  hydrateImgs(box);
   preloadWord(id);
   for(var i=1;i<queue.length;i++){ var nw=WORDS[queue[i]];
-    if(nw&&nw.root!==w.root){ var pre=new Image(); pre.src=rootImg(nw.root); break; } }
+    if(nw&&nw.root!==w.root){ assetBlob(rootImg(nw.root),"image/webp"); break; } }
 }
 function renderGroups(){
   var dayIdx=viewDay-1;
@@ -1522,7 +1534,7 @@ function renderGroups(){
     var extIds=ids.filter(function(id){return !WORDS[id].count4500;});
     var learned=coreIds.filter(isLearned).length, extLearned=extIds.filter(isLearned).length;
     html+='<button class="group" data-group="'+gi+'">'
-      +'<img class="g-img" src="'+rootImg(g.root)+'" alt="" loading="lazy">'
+      +'<img class="g-img" data-b64="'+rootImg(g.root)+'" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="lazy">'
       +'<span class="g-root">'+esc(g.root)+'</span><span class="g-mean">'+esc(g.mean)+'</span>'
       +'<div class="g-words">'+ids.map(function(id){
           return WORDS[id].count4500?esc(WORDS[id].word):'<span class="ext-word">'+esc(WORDS[id].word)+'（拓展）</span>';
@@ -1532,6 +1544,7 @@ function renderGroups(){
       +(extIds.length?' · 拓展 '+extLearned+' / '+extIds.length+'（可跳过）':"")+'</div></button>';
   });
   $("groupGrid").innerHTML=html;
+  hydrateImgs($("groupGrid"));
   Array.prototype.forEach.call($("groupGrid").querySelectorAll(".group"),function(b){
     b.addEventListener("click",function(){
       var gi=+b.getAttribute("data-group");
