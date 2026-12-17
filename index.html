@@ -154,7 +154,7 @@ html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingF
 <script>
 "use strict";
 /* ================= 配置 ================= */
-var APP_VERSION="v2026-12-17.4";
+var APP_VERSION="v2026-12-17.5";
 var SYNC_API_BASE="https://english-sync.l2360555.workers.dev"; /* 同步后端基址：后端交付后替换此常量（设置里也可改） */
 var STUDY_DAY_CUTOVER=4; /* 学习日切点（Asia/Shanghai 本地小时，4=04:00；与后端 STUDY_DAY_CUTOVER_HOUR=4 同值，00:00-03:59 归前一学习日） */
 var STORE_KEY="ai-english-progress-v3";
@@ -470,7 +470,7 @@ function currentDayCalc(){
 
 /* ================= 同步客户端 ================= */
 var syncBusy=false, syncAuthError=false;
-function syncBase(){ return (state.settings.syncBase||SYNC_API_BASE).replace(/\/+$/,""); }
+function syncBase(){ var b=state.settings.syncBase||""; if(!b||b.indexOf("example.workers.dev")>=0) b=SYNC_API_BASE; return b.replace(/\/+$/,""); }
 function syncStatusText(){
   if(!state.sync.paired) return "未配对";
   if(syncBusy) return "同步中";
