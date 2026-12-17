@@ -154,7 +154,7 @@ html,body{margin:0;padding:0;background:#efe6d2;font-family:-apple-system,"PingF
 <script>
 "use strict";
 /* ================= 配置 ================= */
-var APP_VERSION="v2026-12-17.3";
+var APP_VERSION="v2026-12-17.4";
 var SYNC_API_BASE="https://english-sync.l2360555.workers.dev"; /* 同步后端基址：后端交付后替换此常量（设置里也可改） */
 var STUDY_DAY_CUTOVER=4; /* 学习日切点（Asia/Shanghai 本地小时，4=04:00；与后端 STUDY_DAY_CUTOVER_HOUR=4 同值，00:00-03:59 归前一学习日） */
 var STORE_KEY="ai-english-progress-v3";
@@ -487,7 +487,8 @@ function syncFetch(path,opts){
   return fetch(syncBase()+path,opts);
 }
 function flushSync(){
-  if(!state.sync.paired||syncBusy||!state.sync.queue.length) return Promise.resolve(false);
+  if(!state.sync.paired||syncBusy) return Promise.resolve(false);
+  if(!state.sync.queue.length) return pullSync();
   syncBusy=true; renderTop();
   var batch=state.sync.queue.slice();
   /* 后端只接受评分事件（grade 必填）：star/skip/undo 为本地事件，记入 eventLog 后直接出队，不上传 */
