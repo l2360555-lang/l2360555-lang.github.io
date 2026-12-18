@@ -9,12 +9,16 @@
 :root{--paper:#f4eee2;--outside:#ebe4d4;--card:#fffdf8;--ink:#2b2118;--ink2:#4a3c26;--muted:#6f6049;--line:#e8dfcb;--line-soft:#f0e9da;--wash:#f2ecdf;--accent:#17685c;--accent-soft:#eaf2ee;--hl:#f7d774}
 html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);height:100%}
 .phone{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--paper);padding:10px 10px calc(8px + env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin:2px 2px 6px;flex:none;gap:6px}
+.top{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted);margin:2px 2px 6px;flex:none}
+.toprow{display:flex;align-items:center;gap:6px;min-height:21px}
+.toprow .grow{flex:1}
+.top .gname{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top b{color:var(--ink);font-size:12.5px}
 .top .due{color:var(--accent);font-weight:700;cursor:pointer;background:var(--accent-soft);border:1px solid #d2e4dc;border-radius:999px;padding:3px 9px;font-size:11.5px}
-.master{display:flex;align-items:center;gap:5px;cursor:pointer;background:none;border:0;font:inherit;color:var(--muted);padding:4px}
+.master{display:flex;align-items:center;gap:5px;cursor:pointer;background:none;border:0;font:inherit;color:var(--muted);padding:4px;flex:none}
+.master .lvname{color:var(--accent);font-weight:600}
 .bars{display:flex;gap:2px}.bars i{width:13px;height:7px;border-radius:2px;background:#e3d9c3;display:block}.bars i.on{background:var(--accent)}
-.syncbtn{background:none;border:0;font-size:13px;cursor:pointer;padding:4px;color:var(--muted)}
+.syncbtn{background:none;border:0;font-size:13px;cursor:pointer;padding:4px 6px;color:var(--muted);flex:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:1;min-height:0;display:flex;flex-direction:column}
 .imgwrap{position:relative;line-height:0;flex:none}
 .imgwrap img{width:100%;height:150px;object-fit:cover;display:block;background:var(--wash)}
@@ -83,6 +87,7 @@ html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system
 .tabs button{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:6px 10px;min-height:34px;position:relative}
 .tabs button.on{color:var(--accent);font-weight:700}
 .tabs .dot{position:absolute;top:0;right:2px;width:7px;height:7px;border-radius:50%;background:#d98a3c}
+.tabs .tabbadge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#b84a2f;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--paper);line-height:1;font-variant-numeric:tabular-nums}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2b2118;color:#fff;border-radius:999px;padding:9px 16px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center;z-index:30}
 .toast.show{opacity:1}
 .done{padding:18px 14px;text-align:center;overflow-y:auto}
@@ -117,6 +122,45 @@ html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system
 .bigbtn{width:100%;border:0;background:var(--accent);color:#fff;border-radius:12px;padding:14px;font-size:15px;cursor:pointer;margin:8px 0;min-height:50px}
 .bigbtn.ghost{background:var(--wash);color:var(--ink2)}
 .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
+.revhead{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 10px}
+.revhead h2{font-size:20px;margin:0}
+.revhead .rdate{font-size:12.5px;color:var(--muted)}
+.duecard{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:block;cursor:pointer;font:inherit;color:var(--ink);transition:transform .12s}
+.duecard:active{transform:scale(.985)}
+.duetop{display:flex;align-items:flex-end;gap:8px}
+.duenum{font-size:44px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.dueunit{font-size:17px;font-weight:600;padding-bottom:4px}
+.duesub{display:block;font-size:12.5px;color:var(--muted);margin:8px 0 12px}
+.duebreak{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.duebreak span{font-size:12.5px;color:var(--ink2);background:var(--wash);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.duebreak b{color:var(--accent)}
+.duecta{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:12px;background:var(--accent);color:#fff;font-size:17px;font-weight:600}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 8px}
+.sechead h3{font-size:17px;margin:0}
+.sechead .cnt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wlist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wrow{border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:none}
+.wmain{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 6px 8px 14px;min-height:60px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer}
+.wmain:active{background:var(--wash)}
+.wtext{flex:1;min-width:0}
+.wen{font-family:Georgia,serif;font-size:18px;line-height:1.25}
+.wzh{display:block;font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.duetag{font-size:11px;color:#b84a2f;font-weight:600}
+.duetag.later{color:var(--muted);font-weight:400}
+.wspk{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:0;background:none;color:var(--accent);cursor:pointer;font-size:15px}
+.wspk:active{background:var(--wash)}
+.wdetail{display:none;padding:0 14px 14px}
+.wrow.open .wdetail{display:block}
+.wdetail .ety{margin-top:2px}
+.wdetail .ex{margin-top:6px}
+.emptycard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;text-align:center}
+.emptyicon{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:28px}
+.emptycard h3{font-size:20px;margin:0 0 8px}
+.emptycard p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 16px}
+.emptycard .bigbtn{margin:0 0 8px}
+.revnote{text-align:center;font-size:11px;color:#a99a80;margin-top:10px}
 .passage{font-family:Georgia,serif;font-size:15.5px;line-height:1.65;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
 .target-word{background:var(--hl);border:0;border-radius:3px;padding:0 3px;font:inherit;cursor:pointer}
 .gloss{background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:13px;line-height:1.6}
@@ -137,9 +181,9 @@ html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system
  .word{font-size:25px}.word.long{font-size:22px}
  .sent{font-size:14px;margin-top:5px}
  .reveal{padding:10px;margin-top:7px;min-height:42px}
- .grade button{min-height:46px}
- .body{padding:6px 12px 4px}
- .strip{padding:5px 10px}
+ .grade button{min-height:44px}
+ .body{padding:4px 12px 4px}
+ .strip{padding:3px 10px}
  .seg button{min-height:32px}
  .pane{font-size:12px;line-height:1.42;padding-top:5px}
  .ex{font-size:13px}
@@ -153,7 +197,9 @@ html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system
  .opts button{min-height:28px}
  .inputrow button{min-height:34px}
  .inputrow input{padding:7px 9px}
- .tabs{margin-top:6px;padding-top:6px}
+ .tabs{margin-top:4px;padding-top:4px}
+ .top{font-size:11.5px;margin:2px 2px 4px}
+ .toprow{min-height:18px}
 }
 </style>
 </head>
@@ -165,7 +211,7 @@ html,body{margin:0;padding:0;background:var(--outside);font-family:-apple-system
 <script>
 "use strict";
 /* ================= 配置 ================= */
-var APP_VERSION="v2026-12-17.6";
+var APP_VERSION="v2026-12-18.1";
 var SYNC_API_BASE="https://english-sync.l2360555.workers.dev"; /* 同步后端基址：后端交付后替换此常量（设置里也可改） */
 var STUDY_DAY_CUTOVER=4; /* 学习日切点（Asia/Shanghai 本地小时，4=04:00；与后端 STUDY_DAY_CUTOVER_HOUR=4 同值，00:00-03:59 归前一学习日） */
 var STORE_KEY="ai-english-progress-v3";
@@ -693,7 +739,7 @@ function speakConf(index,kind){
 /* ================= 会话 ================= */
 var S={tab:"study",queue:[],pos:0,revealed:false,pane:"root",etyKey:null,confOpen:false,imgOpen:false,
   history:[],viewPrev:null,feedback:"",makeText:"",sessionGraded:{},groupDone:null,finished:false,
-  rootsDay:0,rootsSearch:"",quickGid:null,reviewSub:"due",hardQueue:null,hardPos:0,
+  rootsDay:0,rootsSearch:"",quickGid:null,reviewSub:"due",revOpen:null,hardQueue:null,hardPos:0,
   dailyMode:null,dailyGloss:null,dailyShowTrans:false,modal:null,lastUndo:null,sessionDone:0,devices:null};
 function rebuildSession(){ S.queue=buildQueue(); S.pos=0; S.revealed=false; S.finished=S.queue.length===0; }
 function curId(){
@@ -805,12 +851,13 @@ function toast(msg){ var t=document.getElementById("toast"); if(!t)return; t.tex
 function barsHtml(level){ var h='<span class="bars">'; for(var i=0;i<5;i++) h+='<i class="'+(i<level?"on":"")+'"></i>'; return h+"</span>"; }
 function renderTop(){
   var top=document.getElementById("topbar"); if(!top) return;
-  var due=dueIds().length;
   var id=curId(); var w=id?wordState(id):null;
-  var gname=id?("Day "+WORDS[id].day+" · "+WORDS[id].root):("Day "+state.currentDay);
-  top.innerHTML='<span>今日 <b>'+S.sessionDone+'</b> 张 · '+esc(gname)+'</span>'
-    +'<button class="master" id="masterBtn">'+barsHtml(w?w.level:0)+'<span>'+(w?LEVEL_NAMES[w.level]:"新词")+'</span></button>'
-    +'<button class="syncbtn" id="syncBtn" title="'+esc(syncStatusText())+'">'+(state.sync.paired?(state.sync.queue.length?"◌":"●"):"○")+'</button>';
+  var day=id?WORDS[id].day:state.currentDay;
+  var gname=id?(WORDS[id].root+" "+WORDS[id].rootMean):"";
+  top.innerHTML='<div class="toprow"><span><b>Day '+day+'</b> · 今日 <b>'+S.sessionDone+'</b> 张</span><span class="grow"></span>'
+    +'<button class="syncbtn" id="syncBtn" title="'+esc(syncStatusText())+'" aria-label="同步状态，点进设置">'+(state.sync.paired?(state.sync.queue.length?"◌":"●"):"○")+'</button></div>'
+    +'<div class="toprow"><span class="gname">'+esc(gname)+'</span><span class="grow"></span>'
+    +'<button class="master" id="masterBtn" aria-label="熟练度说明">'+barsHtml(w?w.level:0)+'<span class="lvname">'+(w?LEVEL_NAMES[w.level]:"新词")+'</span></button></div>';
   var mb=document.getElementById("masterBtn"); if(mb)mb.addEventListener("click",function(){ S.modal="mastery"; render(); });
   var sb=document.getElementById("syncBtn"); if(sb)sb.addEventListener("click",function(){ S.modal="settings"; render(); });
 }
@@ -992,31 +1039,58 @@ function rootsHtml(){
   });
   return h+'</div>';
 }
+function revDateText(){
+  var p=todayStr().split("-");
+  var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  var wk=["日","一","二","三","四","五","六"][d.getUTCDay()];
+  return (+p[1])+"月"+(+p[2])+"日 · 周"+wk;
+}
+function revRowHtml(id,tagHtml){
+  var w=WORDS[id], ws=wordState(id);
+  var open=S.revOpen===id;
+  var h='<div class="wrow'+(open?" open":"")+'"><div style="display:flex;align-items:center">'
+    +'<button class="wmain" data-wrow="'+id+'" aria-expanded="'+(open?"true":"false")+'">'
+    +'<span class="wtext"><span class="wen">'+esc(w.word)+'</span><span class="wzh">'+esc(w.meaning)+'</span></span>'
+    +'<span class="wmeta">'+tagHtml+barsHtml(ws?ws.level:0)+'</span></button>'
+    +'<button class="wspk" data-speak="'+id+'" aria-label="朗读 '+esc(w.word)+'">▶</button></div>';
+  if(open){
+    h+='<div class="wdetail"><div class="ety">'+esc(w.breakdown)+'</div><div class="ex">'+hl(w.example,w.word)+'</div><div class="tr">'+esc(w.exampleZh)+'</div></div>';
+  }
+  return h+'</div>';
+}
 function reviewHtml(){
   var due=dueIds();
-  var starred=Object.keys(WORDS).filter(function(id){ var w=wordState(id); return w&&w.starred; });
-  var h='<div class="seg" style="margin:0 2px 8px"><button data-sub="due" class="'+(S.reviewSub==="due"?"on":"")+'">到期队列</button><button data-sub="hard" class="'+(S.reviewSub==="hard"?"on":"")+'">难词本（'+starred.length+'）</button></div>';
-  if(S.reviewSub==="hard"){
-    if(!starred.length) return h+'<div class="card"><div class="empty">难词本还空着。<br>刷词时点卡上的 ☆，难词会收进这里定向刷。</div></div>';
-    h+='<button class="bigbtn" id="hardStart">定向刷难词本（'+starred.length+' 词）</button><div class="scrollbox">';
-    starred.forEach(function(id){ var w=WORDS[id], ws=wordState(id);
-      h+='<div class="listrow"><span><b>'+esc(w.word)+'</b> <span style="color:#6f6049">'+esc(w.meaning)+'</span></span><span>'+LEVEL_NAMES[ws.level]+' '+ws.level+'/5</span></div>';
-    });
-    return h+'</div>';
-  }
-  h+='<button class="bigbtn" id="dueStart">今日待复习 '+due.length+' 词 · 点进先清</button>';
-  if(!due.length){
-    var nextDue=null;
-    Object.keys(WORDS).forEach(function(id){ var w=wordState(id); if(w&&w.learned&&w.due&&(!nextDue||w.due<nextDue)) nextDue=w.due; });
-    return h+'<div class="card"><div class="empty">今天没有到期要复习的词，队列是清的。<br>'+(nextDue?("下一批到期："+nextDue+"。"):"先去刷词学新词，学过的词会按间隔排进这里。")+'</div></div>';
-  }
-  h+='<div class="scrollbox">';
   var t=todayStr();
-  due.slice(0,60).forEach(function(id){ var w=WORDS[id], ws=wordState(id); var od=daysBetween(ws.due,t);
-    h+='<div class="listrow"><span><b>'+esc(w.word)+'</b> <span style="color:#6f6049">'+esc(w.root)+'</span></span><span>'+(od>0?("逾期 "+od+" 天"):"今天到期")+' · '+LEVEL_NAMES[ws.level]+'</span></div>';
+  var starred=Object.keys(WORDS).filter(function(id){ var w=wordState(id); return w&&w.starred; });
+  var h='<div class="revhead"><h2>复习</h2><span class="rdate">'+revDateText()+'</span></div>';
+  h+='<div class="seg" style="margin:0 2px 10px"><button data-sub="due" class="'+(S.reviewSub==="due"?"on":"")+'">到期队列</button><button data-sub="hard" class="'+(S.reviewSub==="hard"?"on":"")+'">难词本（'+starred.length+'）</button></div>';
+  if(S.reviewSub==="hard"){
+    if(!starred.length) return h+'<div class="emptycard"><div class="emptyicon">☆</div><h3>难词本还空着</h3><p>刷词时点卡上的 ☆，<br>或评分「重来」的词会自动进来。</p><button class="bigbtn ghost" id="goStudyBtn">去刷词</button></div>';
+    h+='<div class="sechead"><h3>难词本</h3><span class="cnt">'+starred.length+' 词</span></div>';
+    h+='<button class="bigbtn" id="hardStart">定向刷难词本（'+starred.length+' 词）</button><div class="scrollbox"><div class="wlist">';
+    starred.forEach(function(id){ var ws=wordState(id);
+      var tag=ws&&ws.due?(ws.due<=t?'<span class="duetag">今天到期</span>':'<span class="duetag later">'+daysBetween(t,ws.due)+' 天后到期</span>'):'<span class="duetag later">未排期</span>';
+      h+=revRowHtml(id,tag);
+    });
+    return h+'</div><p class="revnote">点词行展开词根拆解 · 点 ▶ 听发音</p></div>';
+  }
+  var b1=0,b3=0,b7=0;
+  due.forEach(function(id){ var iv=wordState(id).interval||0; if(iv<=1)b1++; else if(iv<7)b3++; else b7++; });
+  h+='<button class="duecard" id="dueStart" aria-label="开始今日复习"><span class="duetop"><span class="duenum">'+due.length+'</span><span class="dueunit">词到期</span></span>'
+    +'<span class="duesub">今日待复习 · 按艾宾浩斯间隔排的今日批次，刷完底部角标清零。</span>'
+    +(due.length?'<span class="duebreak"><span>1 天间隔 <b>'+b1+'</b></span><span>3 天间隔 <b>'+b3+'</b></span><span>7 天以上 <b>'+b7+'</b></span></span>':'')
+    +'<span class="duecta">'+(due.length?"开始复习":"去学新词")+'</span></button>';
+  if(!due.length){
+    var nextDue=null,nextN=0;
+    Object.keys(WORDS).forEach(function(id){ var w=wordState(id); if(w&&w.learned&&w.due){ if(!nextDue||w.due<nextDue){nextDue=w.due;nextN=1;} else if(w.due===nextDue) nextN++; } });
+    return h+'<div class="emptycard" style="margin-top:12px"><div class="emptyicon">✓</div><h3>今日无到期</h3><p>今天没有到期要复习的词，队列是清的。<br>'+(nextDue?("下一批 "+nextDue+" 到期，共 "+nextN+" 词。<br>间隔链在跑，不用提前刷。"):"先去刷词学新词，学过的词会按间隔排进这里。")+'</p><button class="bigbtn" id="goStudyBtn">去学新词</button><button class="bigbtn ghost" id="goHardBtn">看难词本</button></div>';
+  }
+  h+='<div class="sechead"><h3>到期队列</h3><span class="cnt">'+due.length+' 词</span></div><div class="scrollbox"><div class="wlist">';
+  due.slice(0,60).forEach(function(id){ var ws=wordState(id); var od=daysBetween(ws.due,t);
+    h+=revRowHtml(id, od>0?'<span class="duetag">逾期 '+od+' 天</span>':'<span class="duetag">今天到期</span>');
   });
-  if(due.length>60) h+='<div class="listrow"><span>…还有 '+(due.length-60)+' 词在队列里</span></div>';
-  return h+'</div>';
+  if(due.length>60) h+='<div class="wrow"><div class="wmain" style="cursor:default"><span class="wtext"><span class="wzh">…还有 '+(due.length-60)+' 词在队列里</span></span></div></div>';
+  return h+'</div><p class="revnote">点词行展开词根拆解 · 点 ▶ 听发音</p></div>';
 }
 function dailyDoneToday(){
   var rec=(state.dailyTasks||{})[todayStr()];
@@ -1137,10 +1211,12 @@ function render(){
   var app=document.getElementById("app");
   var main=S.tab==="study"?studyHtml():S.tab==="roots"?rootsHtml():S.tab==="review"?reviewHtml():dailyHtml();
   var dot=dailyDoneToday()?"":'<span class="dot"></span>';
+  var dueN=dueIds().length;
+  var badge=dueN>0?'<span class="tabbadge" id="reviewBadge">'+dueN+'</span>':"";
   app.innerHTML='<div class="top" id="topbar"></div>'+main
     +'<div class="tabs"><button data-tab="study" class="'+(S.tab==="study"?"on":"")+'">刷词</button>'
     +'<button data-tab="roots" class="'+(S.tab==="roots"?"on":"")+'">词根词缀</button>'
-    +'<button data-tab="review" class="'+(S.tab==="review"?"on":"")+'">复习</button>'
+    +'<button data-tab="review" class="'+(S.tab==="review"?"on":"")+'">复习'+badge+'</button>'
     +'<button data-tab="daily" class="'+(S.tab==="daily"?"on":"")+'">每日题'+dot+'</button></div>'
     +modalHtml();
   renderTop(); bind(); hydrateImgs(app); preloadAssets();
@@ -1203,6 +1279,10 @@ function bind(){
   var br=document.getElementById("brushBtn"); if(br)br.addEventListener("click",function(){ brushGroup(S.quickGid); });
   /* 复习 */
   app.querySelectorAll("[data-sub]").forEach(function(b){ b.addEventListener("click",function(){ S.reviewSub=b.getAttribute("data-sub"); render(); }); });
+  app.querySelectorAll("[data-wrow]").forEach(function(b){ b.addEventListener("click",function(){ var id=b.getAttribute("data-wrow"); S.revOpen=S.revOpen===id?null:id; render(); }); });
+  app.querySelectorAll("[data-speak]").forEach(function(b){ b.addEventListener("click",function(){ speakWord(b.getAttribute("data-speak")); }); });
+  var gs=document.getElementById("goStudyBtn"); if(gs)gs.addEventListener("click",function(){ S.tab="study"; render(); });
+  var gh=document.getElementById("goHardBtn"); if(gh)gh.addEventListener("click",function(){ S.reviewSub="hard"; render(); });
   var ds=document.getElementById("dueStart"); if(ds)ds.addEventListener("click",function(){ rebuildSession(); S.tab="study"; render(); });
   var hs=document.getElementById("hardStart"); if(hs)hs.addEventListener("click",function(){
     S.hardQueue=Object.keys(WORDS).filter(function(id){ var w=wordState(id); return w&&w.starred; }).sort(function(a,b){return WORDS[a].seq-WORDS[b].seq;});
